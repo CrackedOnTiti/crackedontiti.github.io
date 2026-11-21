@@ -121,6 +121,21 @@ jobs:
           done
           echo "::error title=Smoke test failed::$SITE_URL is not serving build $GITHUB_SHA (last HTTP $code). The github.io redirect was NOT deployed; github.io still serves its previous version."
           exit 1
+      - name: Check that both CV PDFs are served
+        run: |
+          fail=0
+          for path in /cv/Thierry_Bungaroo_CV_EN.pdf /cv/Thierry_Bungaroo_CV_FR.pdf; do
+            out=$(curl -s -o cv.pdf -w '%{http_code} %{content_type}' --max-time 20 "$SITE_URL$path") || true
+            code=${out%% *}
+            type=${out#* }
+            if [ "$code" = 200 ] && [ "${type%%;*}" = application/pdf ] && head -c 5 cv.pdf | grep -q '%PDF-'; then
+              echo "OK: $path ($type)"
+            else
+              echo "::error title=CV check failed::$SITE_URL$path returned HTTP $code, content type '$type'"
+              fail=1
+            fi
+          done
+          exit "$fail"
 
   redirect:
     needs: smoke

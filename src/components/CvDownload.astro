@@ -1,0 +1,93 @@
+---
+// "Download CV" menu: native <details>/<summary>, no JavaScript (the CSP allows no inline script).
+// The PDFs are the public copies (no phone number) in public/cv/.
+const versions = [
+  { label: 'English version', lang: 'en', href: '/cv/Thierry_Bungaroo_CV_EN.pdf' },
+  { label: 'Version française', lang: 'fr', href: '/cv/Thierry_Bungaroo_CV_FR.pdf' },
+];
+---
+<details class="cv">
+  <summary>Download CV<span class="caret" aria-hidden="true"></span></summary>
+  <ul class="menu" role="list">
+    {versions.map((v) => (
+      <li>
+        <a href={v.href} download hreflang={v.lang} type="application/pdf" lang={v.lang}>
+          {v.label}<span class="ext-note" aria-hidden="true">(PDF)</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</details>
+
+<style>
+  .cv {
+    position: relative;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+  }
+  summary {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2xs);
+    min-height: 2.75rem; /* 44px touch target */
+    padding-inline: var(--space-s);
+    border: 1px solid var(--rule-strong);
+    color: var(--text);
+    cursor: pointer;
+    list-style: none; /* hide the default disclosure triangle */
+    user-select: none;
+    transition: border-color var(--dur) var(--ease);
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary:hover,
+  .cv[open] summary { border-color: var(--red); }
+
+  /* Small chevron drawn with borders, so no icon font or emoji. */
+  .caret {
+    width: 0.4rem;
+    height: 0.4rem;
+    border-right: 1px solid currentColor;
+    border-bottom: 1px solid currentColor;
+    transform: translateY(-0.1rem) rotate(45deg);
+  }
+  .cv[open] .caret { transform: translateY(0.1rem) rotate(-135deg); }
+
+  .menu {
+    position: absolute;
+    left: 0; /* phones: the button starts its own row, so the menu opens to the right */
+    top: calc(100% + var(--space-3xs));
+    z-index: 3; /* above the sticky tab bar (z-index 2) */
+    /* max-content: otherwise the absolute box is capped at the summary's width and labels wrap. */
+    width: max-content;
+    min-width: 100%;
+    padding: var(--space-3xs) 0;
+    list-style: none;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    white-space: nowrap;
+  }
+  .menu a {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2xs);
+    min-height: 2.75rem;
+    padding-inline: var(--space-s);
+    text-decoration: none;
+  }
+  .menu a:hover,
+  .menu a:focus-visible { background: var(--surface-2); text-decoration: underline; }
+  .menu a:focus-visible { outline-offset: -2px; }
+  .ext-note { color: var(--text-faint); }
+
+  /* Wider screens: the button sits right of the logo, so align the menu to its right edge. */
+  @media (min-width: 48rem) {
+    .menu { left: auto; right: 0; }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .caret { transition: transform var(--dur) var(--ease); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    summary { transition: none; }
+  }
+</style>

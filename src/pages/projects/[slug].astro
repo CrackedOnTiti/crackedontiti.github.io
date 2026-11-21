@@ -68,6 +68,9 @@ const code = p.closedSource === 'proprietary' ? 'Proprietary: no public code' : 
   </article>
 </Base>
 
+{/* Detail pages need no other script: just the CV menu enhancement (external module, CSP-safe). */}
+<script src="../../scripts/cv-menu.ts"></script>
+
 <style>
   .detail { padding-block: var(--space-l) 0; display: grid; gap: var(--space-xl); }
   .back a { color: var(--text-muted); }

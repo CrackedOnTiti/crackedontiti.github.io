@@ -1,7 +1,9 @@
-// The site's one module: tabs, featured-project expanders, carousel, media galleries, and the contact form.
+// The site's one module: tabs, featured-project expanders, carousel, media galleries, the CV menu and
+// the contact form.
 // Everything here is progressive enhancement: without it, the page is one long, complete document.
 // No inline styles or scripts (CSP): state goes through attributes, classes and CSS custom properties.
 import './contact';
+import './cv-menu';
 
 document.documentElement.classList.add('js');
 

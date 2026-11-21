@@ -8,12 +8,16 @@ import inBug from '../assets/brands/linkedin-inbug-white.png';
 // Munnin link uses the raven, not a second [in] bug, so the two LinkedIn links stay distinguishable.
 import raven from '../assets/brand/munnin-raven.png';
 import Raven from './Raven.astro';
+import CvDownload from './CvDownload.astro';
 ---
 <header class="site-header wrap">
   <a class="brand" href="/" aria-label={`${site.name}, home`}>
     <Raven size="small" />
     <span class="brand-name">CRACKEDONTITI.DEV</span>
   </a>
+  <div class="cv-slot">
+    <CvDownload />
+  </div>
   <ul class="ext" role="list">
     <li>
       <a href={site.links.linkedin} rel="me">
@@ -59,6 +63,9 @@ import Raven from './Raven.astro';
     color: var(--text-faint);
   }
   .brand:hover .brand-name { color: var(--text); }
+  /* Phones: logo plus button do not fit one 360px row, so the CV control gets its own row under
+     the links, left-aligned with the content. Wider: on the logo row, just before the links. */
+  .cv-slot { flex: 1 0 100%; order: 1; }
   /* Phones: links get their own full-width row under the logo, spread evenly. */
   .ext {
     display: flex;
@@ -82,6 +89,7 @@ import Raven from './Raven.astro';
 
   @media (min-width: 48rem) {
     .site-header { padding-top: 2rem; }
+    .cv-slot { flex: 0 0 auto; order: 0; margin-left: auto; }
     .ext { flex: 0 1 auto; gap: var(--space-m); }
   }
 </style>
