@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import Panel from './Panel.astro';
 import FeaturedRow from './FeaturedRow.astro';
 import Carousel from './Carousel.astro';
+import Contributions from './Contributions.astro';
 import { byOrder } from '../lib/format';
 
 const all = await getCollection('projects');
@@ -16,6 +17,7 @@ const more = [...by('built'), ...by('building'), ...by('origins')];
     {featured.map((project, i) => <FeaturedRow project={project} open={i === 0} />)}
   </div>
   <Carousel projects={more} />
+  <Contributions />
 </Panel>
 
 <style>

@@ -1,0 +1,103 @@
+---
+// "Open source": projects I contribute to, one card each, merged work only.
+// The PR link is a GitHub search built from `repo`; no API calls, the count is kept by hand.
+import { getCollection } from 'astro:content';
+import { byOrder } from '../lib/format';
+import { site } from '../lib/site';
+
+const entries = (await getCollection('contributions')).sort(byOrder);
+const prsHref = (repo: string) =>
+  `https://github.com/${repo}/pulls?q=is:pr+is:merged+author:${site.handle}`;
+const prsLabel = (n: number) => `${n} merged ${n === 1 ? 'PR' : 'PRs'}`;
+---
+{entries.length > 0 && (
+  <section id="open-source" class="oss" aria-labelledby="open-source-heading">
+    <h3 id="open-source-heading" class="oss-title">Open source</h3>
+    <p class="oss-intro">Projects I contribute to and the areas I work on in each.</p>
+    <ul class="cards" role="list">
+      {entries.map(({ data: c }) => (
+        <li class="card">
+          <div class="c-head">
+            <h4 class="c-name">{c.name}</h4>
+            <p class="label c-count">{prsLabel(c.mergedPrs)}</p>
+          </div>
+          <p class="c-desc">{c.description}</p>
+          <p class="c-focus"><span class="visually-hidden">Focus: </span>{c.focus}</p>
+          <ul class="tags" role="list" aria-label={`${c.name} tech`}>
+            {c.tech.map((t) => <li>{t}</li>)}
+          </ul>
+          <ul class="c-links mono" role="list">
+            <li>
+              <a href={c.projectUrl} target="_blank" rel="noopener">Project<span class="visually-hidden">: {c.name}, opens in a new tab</span><span aria-hidden="true"> ↗</span></a>
+            </li>
+            <li>
+              <a href={prsHref(c.repo)} target="_blank" rel="noopener">My merged PRs<span class="visually-hidden"> in {c.name}, opens in a new tab</span><span aria-hidden="true"> ↗</span></a>
+            </li>
+          </ul>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}
+
+<style>
+  .oss { margin-top: 4.5rem; }
+  .oss-title { font-size: var(--step-2); }
+  .oss-intro { margin-top: var(--space-2xs); color: var(--text-muted); max-width: var(--measure); }
+
+  /* auto-fill, not auto-fit: a single card keeps its column width instead of spanning the row. */
+  .cards {
+    margin-top: var(--space-m);
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(20rem, 100%), 1fr));
+    gap: var(--space-s);
+    list-style: none;
+    padding: 0;
+  }
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    min-width: 0;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-top: 2px solid var(--rule-strong);
+    padding: var(--space-m);
+  }
+  .c-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--space-3xs) var(--space-s);
+  }
+  .c-name { font-size: 1.25rem; }
+  .c-count { white-space: nowrap; }
+  .c-desc { color: var(--text-muted); font-size: 0.9375rem; }
+  .c-focus {
+    border-left: 2px solid var(--red);
+    padding-left: 0.875rem;
+    font-size: 0.9375rem;
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2xs);
+    list-style: none;
+    padding: 0;
+    font-family: var(--font-mono);
+    font-size: var(--step--2);
+    color: var(--text-faint);
+  }
+  .tags li { border: 1px solid var(--rule); padding: 0.125rem 0.5rem; }
+  .c-links {
+    margin-top: auto;
+    padding-top: var(--space-2xs);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2xs) var(--space-m);
+    list-style: none;
+    padding-left: 0;
+  }
+  .c-links a { display: inline-block; padding-block: 0.625rem; }
+</style>

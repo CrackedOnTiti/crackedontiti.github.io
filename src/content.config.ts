@@ -111,4 +111,22 @@ const experience = defineCollection({
   }),
 });
 
-export const collections = { projects, experience };
+// Open-source projects I contribute to. Merged work only; mergedPrs is maintained by hand (no API calls).
+const contributions = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/contributions' }),
+  schema: z.strictObject({
+    name: z.string(),
+    /** owner/name on GitHub. The "My merged PRs" link is built from it. */
+    repo: z.string().regex(/^[\w.-]+\/[\w.-]+$/),
+    projectUrl: z.url(),
+    /** One line: what the project is. */
+    description: z.string(),
+    /** One line: what I work on there. */
+    focus: z.string(),
+    tech: z.array(z.string()).min(1),
+    mergedPrs: z.number().int().positive(),
+    order: z.number().int(),
+  }),
+});
+
+export const collections = { projects, experience, contributions };
